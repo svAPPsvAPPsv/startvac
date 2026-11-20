@@ -1,0 +1,17 @@
+{
+  "name": "スタートバック接種管理",
+  "short_name": "接種管理",
+  "description": "スタートバックの通常接種・一斉接種の予定と記録を管理します。データはスマホ内に保存されます。",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EEF2F1",
+  "theme_color": "#1D5B76",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
