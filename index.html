@@ -164,6 +164,37 @@ section.view{display:flex;flex-direction:column;gap:18px;padding-top:16px}
 .vialbar .seg{flex:1;min-width:0}
 .vialbar .seg button{display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:6px 4px;font-weight:700}
 .vialbar .seg button small{font-size:10px;font-weight:500;opacity:.85}
+.calx{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
+.calx .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.calx select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);flex:1;min-width:0}
+.wdrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wdbtn{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:17px;font-weight:700;min-width:0}
+.wdbtn small{font-size:10px;font-weight:500;color:var(--muted)}
+.wdbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.wdbtn[aria-pressed="true"] small{color:var(--accent-ink)}
+.wdbtn.sun{color:var(--late)} .wdbtn.sat{color:var(--soon)}
+.wdbtn[aria-pressed="true"].sun,.wdbtn[aria-pressed="true"].sat{color:var(--accent-ink)}
+.mon{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mon>button.mh{width:100%;border:0;background:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;text-align:left}
+.mon .mt{font-size:16px;font-weight:700}
+.mon .ms{font-size:12px;color:var(--muted)}
+.mon .chev{font-size:14px;color:var(--accent);transition:transform .15s}
+.mon.open .chev{transform:rotate(180deg)}
+.mon .mb{border-top:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.mwd{display:flex;gap:4px;flex-wrap:wrap}
+.mwd button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 10px;font-size:13px}
+.mwd button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.wdose{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.wdose .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;width:100%;border:0;background:none;padding:0;text-align:left}
+.wdose .tag{font-family:var(--f-num);font-weight:600;font-size:15px}
+.wdose .d{font-weight:700}
+.wdose .o{font-size:12px;color:var(--muted)}
+.dchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px}
+.dchips button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 2px;font-size:12px;font-family:var(--f-num);display:flex;flex-direction:column;align-items:center}
+.dchips button small{font-family:var(--f-body);font-size:10px;color:var(--muted)}
+.dchips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dchips button[aria-pressed="true"] small{color:var(--accent-ink)}
+.dchips button.past{opacity:.4}
 .vcard{background:var(--surface);border:1.5px solid var(--ok);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:4px}
 .vcard.waste{border-color:var(--due)}
 .vcard .big{font-size:18px;font-weight:700}
@@ -184,7 +215,7 @@ section.view{display:flex;flex-direction:column;gap:18px;padding-top:16px}
 .rcall{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accent-soft);border-radius:var(--r);padding:10px 12px}
 /* tabs */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.tabs .in{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:640px}
+nav.tabs .in{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:640px}
 nav.tabs button{border:0;background:none;padding:12px 4px;font-size:14px;color:var(--muted);font-weight:500;border-top:3px solid transparent}
 nav.tabs button[aria-selected="true"]{color:var(--accent);font-weight:700;border-top-color:var(--accent)}
 
@@ -235,6 +266,8 @@ body{margin:0}
     <div class="list" id="cowList"></div>
   </section>
 
+  <section class="view" id="v-week" hidden></section>
+
   <section class="view" id="v-set" hidden>
     <form class="card" id="farmForm" autocomplete="off">
       <div class="sh"><h2>農場設定</h2></div>
@@ -244,7 +277,7 @@ body{margin:0}
       </div>
       <div id="massFields" class="row2">
         <div class="field"><label for="fStart">一斉接種の基準日（初回）</label><input id="fStart" type="date"></div>
-        <div class="field"><label for="fInt">接種間隔</label><select id="fInt"><option value="3">3か月ごと</option><option value="2">2か月ごと</option><option value="4">4か月ごと</option></select></div>
+        <div class="field"><span class="lbl">接種間隔</span><span style="padding:9px 0;font-weight:700">3か月ごと（固定）</span></div>
       </div>
       <p class="hint" id="modeHint"></p>
       <button class="btn primary" type="submit" id="fSave">設定を保存</button>
@@ -268,6 +301,7 @@ body{margin:0}
 <nav class="tabs" role="tablist"><div class="in">
   <button role="tab" data-tab="plan" aria-selected="true">接種予定</button>
   <button role="tab" data-tab="cows" aria-selected="false">牛一覧</button>
+  <button role="tab" data-tab="week" aria-selected="false">週調整</button>
   <button role="tab" data-tab="set" aria-selected="false">農場設定</button>
 </div></nav>
 
@@ -296,16 +330,32 @@ const WIN=4;
 const ST_LABEL={late:"期限超過",now:"接種期間中",soon:"2週間以内",later:"予定",done:"接種済"};
 function done(cow,k){const v=cow.doses&&cow.doses[k];return v&&isDate(v.d)?v:null;}
 function stat(ws,we,dn,t){if(dn)return"done";if(diff(t,we)>0)return"late";if(diff(t,ws)>=0)return"now";if(diff(ws,t)<=14)return"soon";return"later";}
-function normalItems(c,t){if(!isDate(c.calving))return[];return NORMAL.map(x=>{const p=addD(c.calving,x.off),ws=addD(p,-WIN),we=addD(p,WIN),dn=done(c,x.k);return{c,k:x.k,label:x.label,p,ws,we,dn,st:stat(ws,we,dn,t)};});}
-function heiferItem(c,t){if(!c.heifer||!isDate(c.calving))return null;const ws=addD(c.calving,-90),we=addD(c.calving,-30),p=addD(c.calving,-60),dn=done(c,"h1");return{c,k:"h1",label:"未経産 初回",p,ws,we,dn,st:stat(ws,we,dn,t)};}
-function rounds(f,t){if(!isDate(f.massStart))return[];const iv=Number(f.intervalMonths)||3,end=addM(t,iv*2),out=[];for(let i=0;i<240;i++){const d=addM(f.massStart,iv*i);if(diff(d,end)>0)break;out.push(d);}return out;}
+/* weekly adjustment: per-dose date > month weekday > farm weekday > planned date (always inside the window) */
+const WDN="日月火水木金土";
+function wdFor(f,month){if(!f)return null;const m=f.wdm&&f.wdm[month];if(m==="none")return null;if(m!==undefined&&m!==null&&m!=="")return +m;return (f.wd===undefined||f.wd===null||f.wd==="")?null:+f.wd;}
+function nearWd(p,w,ws,we){const dw=new Date(P(p)).getUTCDay();let off=((w-dw)%7+7)%7;if(off>3)off-=7;const d=addD(p,off);return diff(d,ws)>=0&&diff(we,d)>=0?d:p;}
+function adjust(c,k,p0,ws,we){const f=farm(),a=c.adj&&c.adj[k];
+  if(isDate(a)&&diff(a,ws)>=0&&diff(we,a)>=0)return{p:a,fixed:true,wd:null,src:"dose"};
+  if(f&&f.mode==="mass"){const rs=roundsUntil(f,we).filter(d=>diff(d,ws)>=0);if(rs.length){const r=rs.slice().sort((x,y)=>Math.abs(diff(x,p0))-Math.abs(diff(y,p0)))[0];return{p:r,fixed:false,wd:null,src:"round"};}}
+  const w=wdFor(f,p0.slice(0,7));if(w===null)return{p:p0,fixed:false,wd:null,src:""};
+  return{p:nearWd(p0,w,ws,we),fixed:false,wd:w,src:(f.wdm&&f.wdm[p0.slice(0,7)]!=null&&f.wdm[p0.slice(0,7)]!=="")?"month":"farm"};}
+function normalItems(c,t){if(!isDate(c.calving))return[];return NORMAL.map(x=>{const p0=addD(c.calving,x.off),ws=addD(p0,-WIN),we=addD(p0,WIN),dn=done(c,x.k),a=adjust(c,x.k,p0,ws,we);return{c,k:x.k,label:x.label,p:a.p,p0,fixed:a.fixed,wd:a.wd,src:a.src,ws,we,dn,st:stat(ws,we,dn,t)};});}
+/* heifers in mass farms — 例A/B: 1st on the mass day 1-3 months before calving, 2nd 30 days later, join from the next mass day.
+   例C: no mass day 1-3 months before calving → 3 individual doses (-45/-10/+52), join from the next mass day. */
+function heiferRound(c,f){if(!f||!isDate(c.calving))return null;const r1=roundsUntil(f,addD(c.calving,-30)).filter(d=>diff(d,addD(c.calving,-90))>=0);return r1.length?r1[r1.length-1]:null;}
+function heiferItems(c,t){if(!c.heifer||!isDate(c.calving))return[];const f=farm(),r1=heiferRound(c,f),onRound=!!r1;
+  const mk=(k,label,p0,extra)=>{const ws=addD(p0,-WIN),we=addD(p0,WIN),dn=done(c,k),a=adjust(c,k,p0,ws,we);return Object.assign({c,k,label,p:a.p,p0,fixed:a.fixed,wd:a.wd,src:a.src,ws,we,dn,st:stat(ws,we,dn,t)},extra||{});};
+  if(onRound){const i1=mk("n1","未経産 1回目",r1,{onRound:true,plan:"AB"});const base=i1.dn?i1.dn.d:i1.p;
+    return[i1,mk("n2","未経産 2回目",addD(base,30),{plan:"AB"})];}
+  return NORMAL.map(x=>mk(x.k,"未経産 "+x.label,addD(c.calving,x.off),{onRound:false,plan:"C"}));}
+function rounds(f,t){if(!isDate(f.massStart))return[];const iv=3,end=addM(t,iv*2),out=[];for(let i=0;i<240;i++){const d=addM(f.massStart,iv*i);if(diff(d,end)>0)break;out.push(d);}return out;}
 function curRound(rs,t){let cur=rs[0];for(const r of rs)if(diff(r,t)<=14)cur=r;return cur;}
-function inRound(c,r){if(!c.heifer)return true;const h=done(c,"h1");return !!h&&diff(r,h.d)>0;}
+function inRound(c,r){if(!c.heifer)return true;const last=heiferRound(c,farm())?"n2":"n3",h=done(c,last);return !!h&&diff(r,h.d)>0;}
 const rk=r=>"r"+r.replace(/-/g,"");
 
 /* ---------- local store (this phone only) ---------- */
 const KEY="startvac-data-v1",DEVKEY="startvac-device";
-const FIELDS=["tag","calving","heifer","memo","history","cycleId","createdAt"];
+const FIELDS=["tag","calving","heifer","memo","history","cycleId","adj","createdAt"];
 const IDRE=/^[A-Za-z0-9_-]{1,64}$/;
 let storageOK=true;
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.v===1&&x.farms&&x.cows)return Object.assign({meta:{}},x);}catch(e){storageOK=false;}return{v:1,farms:{},cows:{},meta:{}};}
@@ -390,7 +440,7 @@ function renderFarmBar(){const sel=$("#farmSel"),f=farm();
   const chip=$("#modeChip");if(f){chip.hidden=false;chip.textContent=f.mode==="mass"?"一斉接種":"通常接種";}else chip.hidden=true;
   $("#addFarmBtn").disabled=canWrite===false||!db;
   $("#noFarm").hidden=true;
-  ["plan","cows","set"].forEach(k=>$("#v-"+k).hidden=tab!==k||(!f&&k!=="plan"));}
+  ["plan","cows","week","set"].forEach(k=>$("#v-"+k).hidden=tab!==k||(!f&&k!=="plan"));}
 
 function renderBanner(){const b=$("#banner");
   if(!storageOK){b.hidden=false;b.textContent="このスマホにデータを保存できません。プライベートブラウズを解除するか、ホーム画面に追加したアプリから開いてください。";return;}
@@ -419,7 +469,7 @@ const VDOSE=5;
 let vialMode=(()=>{try{return localStorage.getItem("sv-vial")==="10"?"10":"2";}catch(e){return"2";}})();
 const is10=f=>!!f&&vialMode==="10";
 let _plan=null;
-function itemsOf(f,t){return f.mode==="mass"?cows.map(c=>heiferItem(c,t)).filter(Boolean):[].concat(...cows.map(c=>normalItems(c,t)));}
+function itemsOf(f,t){return f.mode==="mass"?[].concat(...cows.map(c=>heiferItems(c,t))):[].concat(...cows.map(c=>normalItems(c,t)));}
 function vialPlan(f,t){
   if(_plan&&_plan.f===f&&_plan.cows===cows&&_plan.t===t)return _plan;
   const asg={},pre={},days={},roundDays={};
@@ -427,14 +477,16 @@ function vialPlan(f,t){
   items.forEach(it=>{if(it.dn&&it.dn.d===t)pre[t]=(pre[t]||0)+1;});
   if(f.mode==="mass")roundsUntil(f,addM(t,24)).forEach(r=>{if(diff(r,t)<0)return;const n=cows.filter(c=>inRound(c,r)).length;if(n){pre[r]=(pre[r]||0)+n;roundDays[r]=n;}});
   let pend=[];
-  items.forEach(it=>{if(it.dn)return;let s=diff(it.ws,t)>0?it.ws:t,e=it.we,late=false;if(diff(e,t)<0){s=t;e=t;late=true;}pend.push({it,s,e,late});});
+  items.forEach(it=>{if(it.dn)return;let s=diff(it.ws,t)>0?it.ws:t,e=it.we,late=false;if(diff(e,t)<0){s=t;e=t;late=true;}else if((it.fixed||it.src==="round")&&diff(it.p,t)>=0){s=it.p;e=it.p;}pend.push({it,s,e,late});});
   pend.sort((a,b)=>diff(a.e,b.e)||diff(a.s,b.s));
   const evalDay=(d,cov)=>{const pr=pre[d]||0,c=cov.length,must=Math.max(1,cov.filter(x=>x.e===d).length),tot=pr+c;
     let take=(tot>=VDOSE?Math.floor(tot/VDOSE)*VDOSE:tot)-pr;
     if(take<must)take=Math.min(c,Math.ceil((pr+must)/VDOSE)*VDOSE-pr);
     const used=pr+take,waste=Math.ceil(used/VDOSE)*VDOSE-used;return{take,waste};};
   while(pend.length){const u=pend[0];let best=null;
-    for(let d=u.s;diff(d,u.e)<=0;d=addD(d,1)){
+    let ds=[];for(let d=u.s;diff(d,u.e)<=0;d=addD(d,1))ds.push(d);
+    if(u.it.wd!==null&&u.it.wd!==undefined&&!u.late){const w=ds.filter(d=>new Date(P(d)).getUTCDay()===u.it.wd);if(w.length)ds=w;}
+    for(const d of ds){
       const cov=pend.filter(x=>diff(x.s,d)<=0&&diff(d,x.e)<=0);const ev=evalDay(d,cov),dist=Math.abs(diff(d,u.it.p));
       const sc=[ev.waste,(pre[d]||0)>0?0:1,-ev.take,dist,diff(d,u.s)];
       if(!best||cmp(sc,best.sc)<0)best={d,cov,ev,sc};}
@@ -455,10 +507,96 @@ function batchList(f,t){const pl=vialPlan(f,t);const ds=Object.keys(pl.info).fil
   if(!ds.length)return '<p class="hint">予定されているまとめ接種はありません。</p>';
   return '<div class="blist">'+ds.map(d=>{const x=pl.info[d],dd=diff(d,t);return '<button class="brow" data-act="day" data-d="'+d+'"><span class="bd num">'+jd(d)+'</span><span class="bm">'+(dd===0?"今日":dd+"日後")+'・'+x.total+'頭'+(x.round?'（一斉接種'+x.round+'頭を含む）':'')+'</span><span class="'+(x.left?"vmark waste":"vmark")+'">'+x.vials+'本'+(x.left?'・余り'+x.left:'')+'</span></button>';}).join("")+'</div>';}
 
+
+/* ---------- export to the phone's calendar (.ics) — alarms fire from the phone itself ---------- */
+const ALARM_KEY="sv-cal-alarm";
+const ALARMS={both:{label:"前日18時と当日7時",tr:["-PT6H","PT7H"]},eve:{label:"前日18時",tr:["-PT6H"]},morn:{label:"当日7時",tr:["PT7H"]}};
+const alarmPref=()=>{const v=lsGet(ALARM_KEY);return ALARMS[v]?v:"both";};
+function icsEsc(x){return String(x).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");}
+function icsFold(line){const enc=new TextEncoder();if(enc.encode(line).length<=74)return line;let out="",cur="",n=0;
+  for(const ch of line){const b=enc.encode(ch).length;if(n+b>73){out+=cur+"\r\n ";cur="";n=0;}cur+=ch;n+=b;}return out+cur;}
+function icsDate(d){return d.replace(/-/g,"");}
+function calEvents(f,t){
+  const horizon=addM(t,12),ev={},v10=is10(f),pl=v10?vialPlan(f,t):null;
+  const put=(d,line)=>{if(diff(d,t)<0||diff(d,horizon)>0)return;(ev[d]=ev[d]||{lines:[],n:0,round:0}).lines.push(line);ev[d].n++;};
+  itemsOf(f,t).forEach(it=>{if(it.dn)return;let d=v10?pl.asg[it.c.id+"|"+it.k]:it.p;if(!d)return;if(!v10&&diff(it.we,t)<0)d=t;
+    put(d,it.c.tag+"　"+it.label+(diff(it.we,t)<0?"（期限超過）":"")+"　接種期間 "+jd(it.ws)+"〜"+jd(it.we));});
+  if(f.mode==="mass")roundsUntil(f,horizon).forEach(r=>{if(diff(r,t)<0)return;const tg=cows.filter(c=>inRound(c,r)&&!done(c,rk(r)));if(!tg.length)return;
+    const e=(ev[r]=ev[r]||{lines:[],n:0,round:0});e.round=tg.length;e.n+=tg.length;e.lines.unshift("一斉接種 "+tg.length+"頭："+tg.map(c=>c.tag).join("、"));});
+  Object.keys(ev).forEach(d=>{const x=ev[d];x.vial=v10&&pl.info[d]?pl.info[d]:null;});
+  return ev;}
+function buildIcs(f,t){
+  const ev=calEvents(f,t),name=f.name||"農場",now=new Date(),stamp=now.toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z"),seq=Math.floor(now.getTime()/1000),tr=ALARMS[alarmPref()].tr;
+  const key="sv-cal-"+f.id;let prev=[];try{prev=JSON.parse(lsGet(key)||"[]")||[];}catch(e){}
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//startvac-scheduler//JA","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+  const vevent=(d,sum,desc,alarms,cancel)=>{L.push("BEGIN:VEVENT","UID:sv-"+f.id+"-"+icsDate(d)+"@startvac-scheduler","DTSTAMP:"+stamp,"SEQUENCE:"+seq,"DTSTART;VALUE=DATE:"+icsDate(d),"DTEND;VALUE=DATE:"+icsDate(addD(d,1)),"SUMMARY:"+icsEsc(sum),"DESCRIPTION:"+icsEsc(desc),"TRANSP:TRANSPARENT");
+    if(cancel)L.push("STATUS:CANCELLED");
+    (alarms||[]).forEach(a=>L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(sum),"TRIGGER:"+a,"END:VALARM"));L.push("END:VEVENT");};
+  const days=Object.keys(ev).sort((a,b)=>diff(a,b));
+  days.forEach(d=>{const x=ev[d];const sum=(x.round?"スタートバック一斉接種 ":"スタートバック接種 ")+x.n+"頭"+(x.vial?"（10mL "+x.vial.vials+"本）":"")+"｜"+name;
+    const desc=x.lines.join("\n")+(x.vial?"\n\n10mLバイアル "+x.vial.vials+"本"+(x.vial.left?"（"+x.vial.left+"頭分余り）":"（使い切り）"):"")+"\n\n接種したら接種管理アプリで記録してください。日程が変わったら、アプリの「カレンダーに登録」で入れ直してください。";
+    vevent(d,sum,desc,tr,false);});
+  const cancels=prev.filter(d=>isDate(d)&&diff(d,t)>=0&&!ev[d]);
+  cancels.forEach(d=>vevent(d,"（取消）スタートバック接種｜"+name,"この日の接種予定はなくなりました（記録済み、または日程の変更）。",[],true));
+  L.push("END:VCALENDAR");
+  return {text:L.map(icsFold).join("\r\n")+"\r\n",days,cancels,key};}
+async function exportCal(mode){const f=farm();if(!f)return;const t=today(),r=buildIcs(f,t);
+  if(!r.days.length&&!r.cancels.length){toast("カレンダーに入れる接種予定がありません");return;}
+  const fname="startvac_"+safeName(f.name)+"_"+t.replace(/-/g,"")+".ics";
+  const done=()=>{lsSet(r.key,JSON.stringify(r.days));toast(r.days.length+"日分の予定を作りました"+(r.cancels.length?"（取消 "+r.cancels.length+"件）":""));};
+  if(mode==="share"){let file=null;try{file=new File([r.text],fname,{type:"text/calendar"});}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"接種予定"});done();return;}catch(e){if(e&&e.name==="AbortError")return;}}
+    toast("この端末では共有できません。「カレンダーに登録」を使ってください");return;}
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  try{if(ios){location.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(r.text);}
+    else{const url=URL.createObjectURL(new Blob([r.text],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+    done();}catch(e){toast("開けませんでした。「ファイルとして共有」を試してください");}}
+function calExportCard(f){if(!f||!cows.length)return"";const ap=alarmPref(),last=(()=>{try{return (JSON.parse(lsGet("sv-cal-"+f.id)||"[]")||[]).length;}catch(e){return 0;}})();
+  return '<div class="calx"><div class="sh"><h2>スマホのカレンダーに登録</h2><small>'+(is10(f)?"10mLのまとめ接種日":"各牛の予定日")+'</small></div>'+
+   '<p class="hint">接種日をiPhone・Androidのカレンダーに入れます。通知はスマホ自体が鳴らすので、アプリを閉じていても届きます。日程が変わったり接種を記録したりしたら、もう一度押して入れ直してください。</p>'+
+   '<div class="row"><label class="lbl" for="calAlarm">通知</label><select id="calAlarm">'+Object.keys(ALARMS).map(k=>'<option value="'+k+'"'+(k===ap?" selected":"")+'>'+ALARMS[k].label+'</option>').join("")+'</select></div>'+
+   '<button class="btn primary" data-act="cal-export">カレンダーに登録</button>'+
+   '<button class="btn sm" data-act="cal-share">うまく開かない場合：ファイルとして共有</button>'+
+   (last?'<p class="hint">前回この農場で登録した予定：'+last+'日分</p>':'')+'</div>';}
+
+
+/* ---------- 週調整 (weekly adjustment) ---------- */
+const openMonths=new Set();let openDose=null;
+function wdLabel(w){return WDN[w]+"曜";}
+function renderWeek(){const f=farm(),el=$("#v-week");if(!f){el.innerHTML="";return;}const t=today(),ro=canWrite===false;
+  const items=itemsOf(f,t).filter(i=>!i.dn&&diff(i.we,t)>=0);
+  const fw=(f.wd===undefined||f.wd===null||f.wd==="")?null:+f.wd;
+  let h='<div class="card"><div class="sh"><h2>週内集約とは</h2></div><p class="hint">各接種日は予定日の±'+WIN+'日の範囲で動かせます。曜日ボタンを1回押すと、全部の接種日をその曜日にまとめます。月ごと、接種ごとに個別に調整することもできます。'+(is10(f)?'10mLのときは、選んだ曜日の中で5頭ずつそろう日にまとめます。':'')+(f.mode==="mass"?'一斉接種日は農場設定の日付のままです。未経産牛の個別接種（2回目など）が対象で、一斉接種日に合わせた接種は動かしません。':'')+'</p></div>';
+  h+='<div class="card"><div class="sh"><h2>ワンタップ一括集約</h2><small>'+(fw===null?'未設定（予定日どおり）':wdLabel(fw)+'にまとめ中')+'</small></div>'+
+     '<div class="wdrow" role="group" aria-label="まとめる曜日">'+[1,2,3,4,5,6,0].map(w=>'<button class="wdbtn'+(w===0?" sun":w===6?" sat":"")+'" data-act="wd" data-w="'+w+'" aria-pressed="'+(fw===w)+'"'+(ro?" disabled":"")+'>'+WDN[w]+'<small>曜日</small></button>').join("")+'</div>'+
+     (fw!==null&&!ro?'<button class="btn sm" data-act="wd" data-w="">一括集約を解除（予定日どおりに戻す）</button>':'')+'</div>';
+  if(!items.length){h+='<div class="empty"><b>調整できる接種予定はありません</b><span>牛一覧で分娩予定日を登録すると、ここに月ごとの接種予定が並びます。</span></div>';el.innerHTML=h;return;}
+  const byM={};items.forEach(i=>{(byM[i.p0.slice(0,7)]=byM[i.p0.slice(0,7)]||[]).push(i);});
+  h+='<p class="hint">月をタップすると、その月の曜日をまとめて変えたり、接種日を1回ずつ選び直したりできます。</p><div class="list">';
+  Object.keys(byM).sort().forEach(m=>{const list=byM[m].sort((a,b)=>diff(a.p,b.p)||String(a.c.tag).localeCompare(String(b.c.tag),"ja",{numeric:true}));
+    const mv=f.wdm&&f.wdm[m]!=null&&f.wdm[m]!==""?f.wdm[m]:null,eff=wdFor(f,m),op=openMonths.has(m),nAdj=list.filter(i=>i.fixed).length;
+    const sub=list.length+'件の接種・'+(mv==="none"?'予定日どおり（この月だけ）':mv!==null?wdLabel(+mv)+'（この月だけ）':eff!==null?wdLabel(eff)+'（一括）':'予定日どおり')+(nAdj?'・個別'+nAdj+'件':'');
+    h+='<div class="mon'+(op?" open":"")+'"><button class="mh" data-act="mon" data-m="'+m+'" aria-expanded="'+op+'"><span><span class="mt num">'+(+m.slice(0,4))+'年'+(+m.slice(5))+'月</span><br><span class="ms">'+sub+'</span></span><span class="chev">▼</span></button>';
+    if(op){h+='<div class="mb">';
+      if(!ro)h+='<div><div class="lbl">この月の曜日</div><div class="mwd">'+
+        '<button data-act="mwd" data-m="'+m+'" data-w="" aria-pressed="'+(mv===null)+'">一括に従う</button>'+
+        [1,2,3,4,5,6,0].map(w=>'<button data-act="mwd" data-m="'+m+'" data-w="'+w+'" aria-pressed="'+(mv!==null&&mv!=="none"&&+mv===w)+'">'+WDN[w]+'</button>').join("")+
+        '<button data-act="mwd" data-m="'+m+'" data-w="none" aria-pressed="'+(mv==="none")+'">予定日どおり</button></div></div>';
+      list.forEach(i=>{const key=i.c.id+"|"+i.k,od=openDose===key,ad=is10(f)?asgOf(f,t,i):null,shown=ad||i.p;
+        h+='<div class="wdose"><button class="top" data-act="dose-open" data-key="'+esc(key)+'"><span><span class="tag">'+esc(i.c.tag)+'</span>　'+esc(i.label)+(i.fixed?' <span class="pill p-h">個別</span>':'')+'</span><span class="d num">'+jd(shown)+(ad&&ad!==i.p?'<span class="o">（まとめ）</span>':'')+'</span></button>'+
+          '<span class="o">予定日 '+jd(i.p0)+'　接種期間 '+jd(i.ws)+'〜'+jd(i.we)+'</span>';
+        if(od&&!ro){const days=[];for(let d=i.ws;diff(d,i.we)<=0;d=addD(d,1))days.push(d);
+          h+='<div class="dchips">'+days.map(d=>{const dw=new Date(P(d)).getUTCDay();return '<button data-act="dose-set" data-cow="'+esc(i.c.id)+'" data-k="'+i.k+'" data-d="'+d+'" aria-pressed="'+(i.fixed&&i.p===d)+'" class="'+(diff(d,t)<0?"past":"")+'"'+(diff(d,t)<0?" disabled":"")+'>'+(+d.slice(5,7))+'/'+(+d.slice(8))+'<small>'+WDN[dw]+(d===i.p0?'・予定':'')+'</small></button>';}).join("")+'</div>'+
+            (i.fixed?'<button class="btn sm" data-act="dose-set" data-cow="'+esc(i.c.id)+'" data-k="'+i.k+'" data-d="">個別の指定をやめる（曜日の設定に戻す）</button>':'');}
+        h+='</div>';});
+      h+='</div>';}
+    h+='</div>';});
+  h+='</div>';el.innerHTML=h;}
+
 /* ---------- calendar ---------- */
 let calMonth=null,selDay=null;
-function roundsUntil(f,end){if(!isDate(f.massStart))return[];const iv=Number(f.intervalMonths)||3,out=[];for(let i=0;i<400;i++){const d=addM(f.massStart,iv*i);if(diff(d,end)>0)break;out.push(d);}return out;}
-function allItems(f,t){let items=[];if(f.mode==="mass"){cows.forEach(c=>{const h=heiferItem(c,t);if(h)items.push(h);});}else cows.forEach(c=>items=items.concat(normalItems(c,t)));return items;}
+function roundsUntil(f,end){if(!isDate(f.massStart))return[];const iv=3,out=[];for(let i=0;i<400;i++){const d=addM(f.massStart,iv*i);if(diff(d,end)>0)break;out.push(d);}return out;}
+function allItems(f,t){return itemsOf(f,t);}
 function vialBar(){return '<div class="vialbar"><span class="lbl">今使うバイアル</span><div class="seg" role="group" aria-label="使用バイアル"><button type="button" data-vial="2" aria-pressed="'+(vialMode!=="10")+'">2mL×20<small>1頭ずつ</small></button><button type="button" data-vial="10" aria-pressed="'+(vialMode==="10")+'">10mL<small>5頭分</small></button></div></div>';}
 function calHtml(f,t){
   if(!selDay)selDay=t;if(!calMonth)calMonth=selDay.slice(0,7);
@@ -497,7 +635,7 @@ function renderPlan(){const f=farm(),el=$("#v-plan");if(!f){el.innerHTML=calHtml
   let items=[];cows.forEach(c=>items=items.concat(normalItems(c,t)));
   const late=items.filter(i=>i.st==="late").sort(byDate),now=items.filter(i=>i.st==="now").sort(byDate),soon=items.filter(i=>i.st==="soon").sort(byDate);
   const noCalv=cows.filter(c=>!isDate(c.calving)).length;
-  let h=calHtml(f,t)+statsHtml(late.length,now.length,soon.length,cows.length);
+  let h=calHtml(f,t)+calExportCard(f)+statsHtml(late.length,now.length,soon.length,cows.length);
   if(is10(f)){
     h+='<div class="list"><div class="sh"><h2>10mLまとめ接種の予定</h2><small>5頭で1本</small></div>'+batchList(f,t)+'</div>';
     h+='<p class="hint">10mLバイアル（5頭分）は開封した日に使い切る必要があるため、各牛の接種期間（予定日±'+WIN+'日）の中で、5頭ずつそろう日にまとめています。期限超過の牛は今日の接種に入れています。</p>';
@@ -510,10 +648,10 @@ function renderPlan(){const f=farm(),el=$("#v-plan");if(!f){el.innerHTML=calHtml
 
 function renderMass(f,t,el){
   const rs=rounds(f,t);
-  const hItems=cows.map(c=>heiferItem(c,t)).filter(Boolean);
+  const hItems=itemsOf(f,t);
   const hl=hItems.filter(i=>i.st==="late").sort(byDate),hn=hItems.filter(i=>i.st==="now").sort(byDate),hs=hItems.filter(i=>i.st==="soon").sort(byDate);
-  let h=calHtml(f,t);
-  if(!rs.length){h+='<div class="empty"><b>一斉接種の基準日が未設定です</b><span>「農場設定」で初回の一斉接種日を入れると、'+(f.intervalMonths||3)+'か月ごとの接種日が並びます。</span><button class="btn primary" data-act="tab" data-tab="set">基準日を設定する</button></div>';}
+  let h=calHtml(f,t)+calExportCard(f);
+  if(!rs.length){h+='<div class="empty"><b>一斉接種の基準日が未設定です</b><span>「農場設定」で初回の一斉接種日を入れると、3か月ごとの接種日が並びます。</span><button class="btn primary" data-act="tab" data-tab="set">基準日を設定する</button></div>';}
   else{
     if(!selRound||!rs.includes(selRound))selRound=curRound(rs,t);
     const i=rs.indexOf(selRound),show=rs.slice(Math.max(0,rs.length-6));
@@ -528,18 +666,18 @@ function renderMass(f,t,el){
       '<p class="hint">番号をタップすると接種済／未接種を切り替えます。記録日はタップした日になります（牛の画面で変更可）。</p></div>';
   }
   h+=statsHtml(hl.length,hn.length,hs.length,cows.length);
-  h+='<p class="hint">未経産牛は分娩予定の1〜3か月前（90〜30日前）に初回接種し、その後の一斉接種から全頭と同じ回に加わります。</p>';
+  h+='<p class="hint">未経産牛：1回目は分娩予定日の1〜3か月前に来る一斉接種日に接種し、2回目はその30日後に個別接種します。3回目からは一斉接種に組み込みます。分娩1〜3か月前に一斉接種日がない牛は、通常接種と同じく3回個別に接種し、4回目から組み込みます。個別接種の±'+WIN+'日の範囲に一斉接種日があれば、その日に一緒に接種する予定にしています。</p>';
   if(is10(f)){h+='<div class="list"><div class="sh"><h2>10mLまとめ接種の予定</h2><small>5頭で1本</small></div>'+batchList(f,t)+'</div>';
     h+='<p class="hint">10mLバイアルは開封した日に使い切るため、一斉接種日に余りが出る場合は、接種期間内の未経産牛をその日に入れて使い切るようにしています。</p>';
-    h+=group("未経産牛：期限超過",hl,"分娩30日前を過ぎています");}
-  else h+=group("未経産牛：接種期間中",hn)+group("未経産牛：期限超過",hl,"分娩30日前を過ぎています")+group("未経産牛：2週間以内に開始",hs);
+    h+=group("未経産牛：期限超過",hl,"接種期間を過ぎています");}
+  else h+=group("未経産牛：接種期間中",hn)+group("未経産牛：期限超過",hl,"接種期間を過ぎています")+group("未経産牛：2週間以内に開始",hs);
   const noCalvH=cows.filter(c=>c.heifer&&!isDate(c.calving)).length;
   if(noCalvH)h+='<p class="hint">分娩予定日が未入力の未経産牛が '+noCalvH+' 頭います。</p>';
   el.innerHTML=h;}
 
 /* ---------- cow list ---------- */
 function chipsFor(c,f,t){
-  if(f.mode==="mass"){const out=[];if(c.heifer){const it=heiferItem(c,t);out.push(it?'<span class="pill p-'+it.st+'">初回 '+(it.dn?"済":ST_LABEL[it.st])+'</span>':'<span class="pill p-later">分娩予定日未入力</span>');}
+  if(f.mode==="mass"){const out=[];if(c.heifer){const its=heiferItems(c,t);if(its.length)its.forEach(it=>out.push('<span class="pill p-'+it.st+'">'+it.label.replace("未経産 ","")+' '+(it.dn?"済":jd(asgOf(f,t,it)||it.p))+'</span>'));else out.push('<span class="pill p-later">分娩予定日未入力</span>');}
     const rs=rounds(f,t).filter(r=>diff(r,t)<=14&&inRound(c,r));const last=rs[rs.length-1];
     if(last){const v=done(c,rk(last));out.push('<span class="pill '+(v?"p-done":"p-now")+'">'+jd(last)+' '+(v?"済":"未")+'</span>');}
     return out.join("");}
@@ -557,12 +695,12 @@ function renderCows(){const f=farm();if(!f)return;const t=today(),q=($("#cowSear
 /* ---------- settings ---------- */
 let setMode="normal";let armedDel=null,armTimer=null;
 function fillSettings(force){const f=farm();if(!f)return;const form=$("#farmForm");if(!force&&form.contains(document.activeElement))return;
-  $("#fName").value=f.name||"";setMode=f.mode==="mass"?"mass":"normal";$("#fStart").value=f.massStart||"";$("#fInt").value=String(f.intervalMonths||3);paintMode();
+  $("#fName").value=f.name||"";setMode=f.mode==="mass"?"mass":"normal";$("#fStart").value=f.massStart||"";paintMode();
   $("#fSave").disabled=canWrite===false;$("#delFarm").disabled=canWrite===false;}
 function paintMode(){document.querySelectorAll("#fMode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===setMode)));
 
   $("#massFields").hidden=setMode!=="mass";
-  $("#modeHint").textContent=setMode==="mass"?"一斉接種：基準日から一定間隔で全頭に接種します。未経産牛は分娩1〜3か月前に初回接種してから一斉接種に合流します。":"通常接種：牛ごとの分娩予定日から 45日前・10日前・分娩後52日 の3回を自動で計算します。";}
+  $("#modeHint").textContent=setMode==="mass"?"一斉接種：基準日から3か月ごとに全頭に接種します。未経産牛は、1回目を分娩1〜3か月前の一斉接種日に、2回目をその30日後に個別接種し、3回目から一斉接種に組み込みます（分娩1〜3か月前に一斉接種日がない牛は、通常接種と同じ3回の個別接種のあと4回目から）。":"通常接種：牛ごとの分娩予定日から 45日前・10日前・分娩後52日 の3回を自動で計算します。";}
 
 /* ---------- sheets ---------- */
 function closeSheet(){openCow=null;sheetMode=null;$("#sheetHost").innerHTML="";}
@@ -594,8 +732,9 @@ function renderSheet(){const host=$("#sheetHost");
   const f=farm(),t=today(),ro=canWrite===false;
   let doses="";
   if(f.mode==="mass"){
-    const hi=heiferItem(c,t);
-    if(c.heifer)doses+=hi?doseRow(c,"h1","未経産 初回接種",hi.p,"接種期間 "+jd(hi.ws)+"〜"+jd(hi.we)+"（分娩90〜30日前）",hi.st):'<p class="hint">分娩予定日を入れると未経産牛の初回接種期間を計算します。</p>';
+    const his=heiferItems(c,t);
+    if(c.heifer)doses+=his.length?(his[0].plan==="C"?'<p class="hint">分娩1〜3か月前に一斉接種日がないため、通常接種と同じく3回個別に接種し、4回目から一斉接種に組み込みます。</p>':'<p class="hint">1回目は分娩1〜3か月前の一斉接種日、2回目はその30日後に個別接種し、3回目から一斉接種に組み込みます。</p>')+
+      his.map(i=>doseRow(c,i.k,i.label,i.p,"接種期間 "+jd(i.ws)+"〜"+jd(i.we)+(i.plan==="AB"?(i.k==="n1"?"（一斉接種日に接種）":"（1回目の30日後に個別接種"+(i.src==="round"?"・近い一斉接種日に合わせて接種":"")+"）"):"（個別接種"+(i.src==="round"?"・近い一斉接種日に合わせて接種":"")+"）"),i.st)).join("")+(done(c,his[his.length-1].k)?'<p class="hint">個別接種が済んだので、次の一斉接種から全頭と一緒に接種します。</p>':''):'<p class="hint">分娩予定日を入れると未経産牛の接種日を計算します。</p>';
     const rs=rounds(f,t).filter(r=>inRound(c,r)).slice(-4);
     doses+=rs.map(r=>{const v=done(c,rk(r));const dd=diff(t,r);const st=v?"done":dd>14?"late":dd>=-0?"now":diff(r,t)<=14?"soon":"later";return doseRow(c,rk(r),"一斉接種 "+jd(r),null,"",st);}).join("");
     if(!rs.length&&!c.heifer)doses+='<p class="hint">一斉接種の基準日が未設定です。</p>';
@@ -619,7 +758,7 @@ function renderSheet(){const host=$("#sheetHost");
   const ids=[];Object.values(c.doses||{}).forEach(v=>v&&v.by&&ids.push(v.by));loadNames(ids);}
 
 function renderAll(){renderBanner();renderFarmBar();renderSync();if(!farm()){if(tab!=="plan"){tab="plan";document.querySelectorAll("nav [data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab==="plan")));renderFarmBar();}renderPlan();return;}
-  if(tab==="plan")renderPlan();if(tab==="cows")renderCows();if(tab==="set"){fillSettings(false);renderSyncLog();}
+  if(tab==="plan")renderPlan();if(tab==="cows")renderCows();if(tab==="week")renderWeek();if(tab==="set"){fillSettings(false);renderSyncLog();}
   if(openCow&&!sheetFocused())renderSheet();}
 
 /* ---------- subscriptions ---------- */
@@ -670,6 +809,15 @@ document.addEventListener("click",async ev=>{
   if(a){const act=a.dataset.act;
     if(act==="close"){closeSheet();return;}
     if(act==="send"){sendFarm();return;}
+    if(act==="wd"){const f=farm();if(!f)return;const w=a.dataset.w;if(await W(()=>db.doc("farms/"+f.id).update({wd:w===""?"":+w,updatedAt:Date.now()}))){_plan=null;toast(w===""?"一括集約を解除しました":"全部の接種日を"+WDN[+w]+"曜日にまとめました");}return;}
+    if(act==="mon"){const m=a.dataset.m;openMonths.has(m)?openMonths.delete(m):openMonths.add(m);openDose=null;renderWeek();return;}
+    if(act==="mwd"){const f=farm();if(!f)return;const m=a.dataset.m,w=a.dataset.w,v=w===""?null:w==="none"?"none":+w;
+      if(await W(()=>db.doc("farms/"+f.id).update({wdm:{[m]:v},updatedAt:Date.now()}))){_plan=null;toast((+m.slice(5))+"月を"+(v===null?"一括の設定に戻しました":v==="none"?"予定日どおりにしました":WDN[v]+"曜日にしました"));}return;}
+    if(act==="dose-open"){const k=a.dataset.key;openDose=openDose===k?null:k;renderWeek();return;}
+    if(act==="dose-set"){const id=a.dataset.cow,k=a.dataset.k,d=a.dataset.d||null;
+      if(await W(()=>cowRef(id).update({adj:{[k]:d}}))){_plan=null;openDose=null;toast(d?jd(d)+"に変更しました":"曜日の設定に戻しました");}return;}
+    if(act==="cal-export"){exportCal();return;}
+    if(act==="cal-share"){exportCal("share");return;}
     if(act==="copy"){copyFarm();return;}
     if(act==="import"){sheetMode="import";openCow=null;renderSheet();return;}
     if(act==="doimport"){doImport(($("#impText")||{}).value);return;}
@@ -702,6 +850,7 @@ $("#addFarmBtn").addEventListener("click",()=>{if(!guard())return;sheetMode="far
 $("#cowSearch").addEventListener("input",renderCows);
 document.addEventListener("change",e=>{
   if(e.target.id==="impFile"){const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>5e6){toast("ファイルが大きすぎます");return;}const r=new FileReader();r.onload=()=>doImport(r.result);r.onerror=()=>toast("ファイルを読み込めませんでした");r.readAsText(f);}
+  if(e.target.id==="calAlarm"){lsSet(ALARM_KEY,e.target.value);toast("通知を「"+ALARMS[alarmPref()].label+"」にしました");}
   if(e.target.id==="devName"){lsSet(DEVKEY,e.target.value.trim().slice(0,30));toast("端末の名前を保存しました");}
 });
 
@@ -722,7 +871,7 @@ document.addEventListener("submit",async ev=>{const form=ev.target;ev.preventDef
   if(form.id==="farmForm"){const f=farm();if(!f)return;const name=$("#fName").value.trim();if(!name)return;const st=$("#fStart").value;
     if(setMode==="mass"&&!isDate(st)){toast("一斉接種の基準日を入れてください");return;}
     document.activeElement&&document.activeElement.blur();
-    if(await W(()=>db.doc("farms/"+f.id).update({name,mode:setMode,massStart:isDate(st)?st:"",intervalMonths:Number($("#fInt").value)||3,updatedAt:Date.now()})))toast("設定を保存しました");return;}
+    if(await W(()=>db.doc("farms/"+f.id).update({name,mode:setMode,massStart:isDate(st)?st:"",intervalMonths:3,updatedAt:Date.now()})))toast("設定を保存しました");return;}
 });
 
 $("#delFarm").addEventListener("click",async e=>{const a=e.currentTarget,f=farm();if(!f)return;
